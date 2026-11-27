@@ -11,7 +11,8 @@ import java.util.Scanner;
 class TelemetryWindow extends JFrame implements ActionListener {
 
     public JLabel tickLabel = new JLabel("Секунда: 0 / 300");
-    public JLabel statsLabel = new JLabel("Всего: 0 | Валидных: 0 | Невалидных: 0 | Трендов (WAL): 0");
+    public JLabel statsLabel = new JLabel("Всего: 0 | Валидных: 0"
+            + " | Невалидных: 0 | Трендов (WAL): 0");
     public JLabel windowLabel = new JLabel("Окно трендов: 0 / 3600");
 
     public DefaultListModel<String> model = new DefaultListModel<String>();
@@ -122,7 +123,11 @@ class TelemetryWindow extends JFrame implements ActionListener {
                 for (int i = 0; i < objects.length(); i++) {
                     JSONObject object = objects.getJSONObject(i);
 
-                    Measurement m = new Measurement(source, object.getString("name"), object.getString("type"), object.getString("value"));
+                    Measurement m = new Measurement(
+                            source,
+                            object.getString("name"),
+                            object.getString("type"),
+                            object.getString("value"));
                     total++;
 
                     if (m.isValid()) {
@@ -164,7 +169,10 @@ class TelemetryWindow extends JFrame implements ActionListener {
 
     public void updateLabels() {
         tickLabel.setText("Секунда: " + tick + " / 300");
-        statsLabel.setText("Всего: " + total + " | Валидных: " + valid + " | Невалидных: " + invalid + " | Трендов (WAL): " + trends);
+        statsLabel.setText("Всего: " + total
+                + " | Валидных: " + valid
+                + " | Невалидных: " + invalid
+                + " | Трендов (WAL): " + trends);
         windowLabel.setText("Окно трендов: " + model.size() + " / 3600");
     }
 
