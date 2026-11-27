@@ -1,4 +1,4 @@
-public class Measurement {
+class Measurement {
 
     public int source;
     public String name;
@@ -12,19 +12,24 @@ public class Measurement {
         this.value = value;
     }
 
-    // Проверка значения: scalar должен быть числом, bool — true/false
+    // проверяем, нормальное ли значение
     public boolean isValid() {
         if (type.equals("scalar")) {
             try {
-                double number = Double.parseDouble(value.replace(',', '.'));
-                return !Double.isNaN(number) && !Double.isInfinite(number);
-            } catch (NumberFormatException e) {
+                Double.parseDouble(value.replace(',', '.'));
+                return true;
+            } catch (Exception e) {
                 return false;
             }
         }
 
         if (type.equals("bool")) {
-            return value.equalsIgnoreCase("true") || value.equalsIgnoreCase("false");
+            String v = value.toLowerCase();
+            if (v.equals("true") || v.equals("false")) {
+                return true;
+            } else {
+                return false;
+            }
         }
 
         return false;
