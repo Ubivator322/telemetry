@@ -12,7 +12,6 @@ class Database {
         connection = DriverManager.getConnection("jdbc:sqlite:" + fileName);
         statement = connection.createStatement();
 
-        // при каждом запуске база создается заново
         statement.execute("DROP TABLE IF EXISTS telemetry");
         statement.execute("DROP TABLE IF EXISTS invalid_log");
         statement.execute("DROP TABLE IF EXISTS trends");
@@ -34,7 +33,6 @@ class Database {
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "ts INTEGER, operation TEXT, payload TEXT)");
 
-        // сохраняем не каждую строку, а раз в секунду
         connection.setAutoCommit(false);
     }
 
@@ -51,7 +49,6 @@ class Database {
     public void saveTrendWithWal(Measurement m, long ts) throws Exception {
         String payload = m.source + "|" + m.name + "|" + m.type + "|" + m.value;
 
-        // сначала пишем в журнал, потом уже в таблицу трендов
         statement.execute("INSERT INTO wal(ts, operation, payload) VALUES ("
                 + ts + ", 'INSERT trend', '" + payload + "')");
 

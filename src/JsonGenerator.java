@@ -75,7 +75,6 @@ class JsonGenerator {
     }
 
     public static String getValue(String type) {
-        // примерно 10 процентов брака
         if (Math.random() * 100 < 10) {
             if (type.equals("scalar")) {
                 return "bad";

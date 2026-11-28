@@ -12,7 +12,6 @@ class Measurement {
         this.value = value;
     }
 
-    // проверяем, нормальное ли значение
     public boolean isValid() {
         if (type.equals("scalar")) {
             try {

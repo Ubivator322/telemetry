@@ -37,7 +37,6 @@ class TelemetryWindow extends JFrame implements ActionListener {
         setLocationRelativeTo(null);
         setLayout(null);
 
-        // расставляем все по местам вручную
         tickLabel.setBounds(10, 10, 900, 20);
         statsLabel.setBounds(10, 35, 900, 20);
         windowLabel.setBounds(10, 60, 900, 20);
@@ -54,7 +53,6 @@ class TelemetryWindow extends JFrame implements ActionListener {
         add(pane);
         add(startButton);
 
-        // таймер каждые 50 мс сам вызывает actionPerformed
         timer = new Timer(50, this);
         startButton.addActionListener(this);
     }
@@ -86,7 +84,6 @@ class TelemetryWindow extends JFrame implements ActionListener {
 
             tickLabel.setText("Загрузка telemetry.json...");
 
-            // читаем файл сканером и склеиваем в одну строку
             Scanner scanner = new Scanner(file);
             StringBuilder sb = new StringBuilder();
             while (scanner.hasNextLine()) {
@@ -150,7 +147,6 @@ class TelemetryWindow extends JFrame implements ActionListener {
             tick++;
             updateLabels();
 
-            // System.out.println("тик " + tick);
         } catch (Exception e) {
             timer.stop();
             e.printStackTrace();
@@ -163,7 +159,6 @@ class TelemetryWindow extends JFrame implements ActionListener {
         String event = "Секунда " + (tick + 1) + " | " + m;
         model.addElement(event);
 
-        // больше 3600 не храним
         if (model.size() > 3600) model.remove(0);
     }
 
@@ -182,7 +177,6 @@ class TelemetryWindow extends JFrame implements ActionListener {
         try {
             database.close();
         } catch (Exception e) {
-            // ничего
         }
 
         tickLabel.setText("Готово: 300 секунд");

@@ -1,6 +1,5 @@
 class Trends {
 
-    // 20 трендов, они всегда одинаковые
     public static String[] names = {
             "trend_1",
             "trend_2",
